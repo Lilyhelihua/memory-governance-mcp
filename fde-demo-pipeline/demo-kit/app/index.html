@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE 现场交付练兵场</title>
+<link rel="stylesheet" href="/app/styles.css">
+</head>
+<body>
+<div id="fatal" class="fatal" hidden></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">FDE</span>
+    <span class="brand-text">
+      <strong>现场交付练兵场</strong>
+      <em>Drill Kit · 本地离线</em>
+    </span>
+  </div>
+  <div class="topbar-right">
+    <label class="select-label" for="module-select">当前场景</label>
+    <select id="module-select" class="module-select"></select>
+    <span class="pill">Mock 数据</span>
+    <span class="today" id="today"></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="视图切换">
+  <button class="tab active" data-view="business">业务演练</button>
+  <button class="tab" data-view="anc">组织模型</button>
+  <button class="tab" data-view="drill">演练控制台</button>
+</nav>
+
+<main class="page">
+
+  <section id="view-business" class="view">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow" id="biz-client"></p>
+        <h1 id="biz-name"></h1>
+        <p class="lede" id="biz-tagline"></p>
+      </div>
+      <div class="head-actions">
+        <button class="btn ghost" id="btn-refresh">重新读取模块</button>
+        <button class="btn primary" id="btn-script">8 分钟演示脚本</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpis"></div>
+
+    <div class="two-col">
+      <section class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h2 id="chart-title"></h2>
+            <p id="chart-sub"></p>
+          </div>
+          <div class="legend" id="chart-legend"></div>
+        </div>
+        <div id="chart" class="chart"></div>
+      </section>
+
+      <section class="card alerts-card">
+        <div class="card-head">
+          <h2>今日异常</h2>
+          <span class="count" id="alert-count"></span>
+        </div>
+        <div id="alerts" class="alerts"></div>
+      </section>
+    </div>
+
+    <section class="card table-card">
+      <div class="card-head">
+        <div>
+          <h2 id="table-title"></h2>
+          <p id="table-hint"></p>
+        </div>
+        <input id="search" class="search" type="search" placeholder="搜索编号 / 名称 / 负责人">
+      </div>
+      <div class="chips" id="filters"></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>没有匹配的数据，清空筛选再试。</p>
+    </section>
+
+    <p class="footnote" id="footnote"></p>
+  </section>
+
+  <section id="view-anc" class="view" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">AI Native Company · 待确认假设</p>
+        <h1 id="anc-name"></h1>
+        <p class="lede" id="anc-tagline"></p>
+      </div>
+      <div class="head-actions">
+        <button class="btn primary" id="btn-run">运行一单</button>
+      </div>
+    </div>
+
+    <div class="assumption" id="anc-assumption"></div>
+    <div class="kpi-grid" id="anc-metrics"></div>
+
+    <div class="two-col wide-left">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>交付流水线</h2>
+            <p>每一步都有负责人、产物和完成判据</p>
+          </div>
+          <span class="count" id="stage-count"></span>
+        </div>
+        <div id="stages" class="stages"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>人类审批门</h2>
+            <p>只有这三类事需要你拍板</p>
+          </div>
+        </div>
+        <div id="gates" class="gates"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>岗位契约</h2>
+          <p>点击卡片查看输入、输出、交接与人类门</p>
+        </div>
+      </div>
+      <div id="roles" class="role-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>四条运行原则</h2>
+          <p>写进岗位卡，也写进复盘</p>
+        </div>
+      </div>
+      <ol id="principles" class="principles"></ol>
+    </section>
+  </section>
+
+  <section id="view-drill" class="view" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">INTERNAL · 只给团队看</p>
+        <h1>演练控制台</h1>
+        <p class="lede">把“会做”练成“在 160 分钟内稳定做出来”。</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <section class="card timer-card">
+        <div class="timer-top">
+          <div>
+            <p class="mini-label">当前阶段</p>
+            <strong id="timer-stage">未开始</strong>
+          </div>
+          <div class="timer-clock" id="timer-clock">00:00</div>
+        </div>
+        <div class="progress"><div id="timer-bar"></div></div>
+        <div class="timer-meta">
+          <span id="timer-target">目标 0 分钟</span>
+          <span id="timer-elapsed-label">总用时 00:00</span>
+        </div>
+        <div class="timer-actions">
+          <button class="btn primary" id="btn-timer">开始演练</button>
+          <button class="btn ghost" id="btn-next">下一阶段</button>
+          <button class="btn ghost" id="btn-reset">重置</button>
+        </div>
+        <div id="drill-stages" class="drill-stages"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>换模块 5 步</h2>
+            <p>现场只改 JSON，不改前端代码</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>复制 <code>modules/_template.json</code> 为 <code>modules/&lt;客户代号&gt;.json</code>。</li>
+          <li>改 4 个指标：只留客户开会时真的会问的。</li>
+          <li>改表格列与 8-12 行数据：字段名用客户原话。</li>
+          <li>改 3 条异常与 1 个动作：动作点完状态要变。</li>
+          <li>刷新页面，确认场景下拉框出现新模块。</li>
+        </ol>
+        <pre class="code" id="copy-command">cp modules/_template.json modules/customer.json</pre>
+        <button class="btn ghost small" id="btn-copy">复制命令</button>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>演练自检</h2>
+          <p>每次演练后逐条勾，不达标就写进复盘</p>
+        </div>
+        <span class="count" id="check-count"></span>
+      </div>
+      <div id="checklist" class="checklist"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>客户话术到字段</h2>
+          <p>听到这些词，先映射成对象，再决定表格列</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table map-table">
+          <thead>
+            <tr><th>客户说</th><th>核心对象</th><th>表格列（建议）</th><th>一个动作</th><th>指标（建议）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>批次、栏舍、存栏、料肉比</td><td>批次</td><td>批次号 / 栏舍 / 日龄 / 存栏 / 均重 / 状态</td><td>生成出栏计划</td><td>存栏、出栏、料肉比、日增重</td></tr>
+            <tr><td>工单、排产、配方、交期</td><td>工单</td><td>工单号 / 产品 / 计划 / 完成 / 交期 / 状态</td><td>质检放行</td><td>产量、达成率、合格率、待排产</td></tr>
+            <tr><td>订单、客户、发货、回款</td><td>订单</td><td>订单号 / 客户 / 金额 / 交期 / 状态</td><td>确认发货</td><td>销售额、待发货、逾期、客单价</td></tr>
+            <tr><td>设备、巡检、故障、保养</td><td>设备</td><td>设备号 / 位置 / 下次保养 / 状态</td><td>派发维修</td><td>稼动率、故障数、平均修复时长</td></tr>
+            <tr><td>门店、陈列、缺货、巡店</td><td>门店</td><td>门店 / 区域 / 缺货数 / 得分 / 状态</td><td>生成补货单</td><td>巡店完成率、缺货率、平均得分</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+</main>
+
+<div id="overlay" class="overlay" hidden></div>
+
+<aside id="drawer" class="drawer" hidden aria-label="详情面板">
+  <header class="drawer-head">
+    <div>
+      <p class="mini-label" id="drawer-eyebrow"></p>
+      <h2 id="drawer-title"></h2>
+    </div>
+    <button class="icon-btn" id="drawer-close" aria-label="关闭">×</button>
+  </header>
+  <div id="drawer-actions" class="drawer-actions"></div>
+  <div id="drawer-body" class="drawer-body"></div>
+</aside>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="演示脚本">
+    <header class="modal-head">
+      <div>
+        <p class="mini-label">DEMO SCRIPT</p>
+        <h2 id="script-title">8 分钟演示脚本</h2>
+      </div>
+      <button class="icon-btn" id="modal-close" aria-label="关闭">×</button>
+    </header>
+    <div id="script-body" class="script-body"></div>
+    <footer class="modal-foot">
+      <button class="btn ghost" id="script-prev">上一步</button>
+      <span id="script-progress" class="script-progress"></span>
+      <button class="btn primary" id="script-next">下一步</button>
+    </footer>
+  </div>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<script src="/app/app.js"></script>
+</body>
+</html>
