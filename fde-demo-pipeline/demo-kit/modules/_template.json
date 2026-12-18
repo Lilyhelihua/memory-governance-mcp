@@ -1,0 +1,324 @@
+{
+  "id": "customer_template",
+  "name": "客户业务 · 通用工单",
+  "client": "示例客户（复制后改名）",
+  "tagline": "一个对象、一张列表、一个详情、一个动作，15 分钟换成客户的话",
+  "accent": "#5b5f97",
+  "updated": "2026-12-19",
+  "kpis": [
+    {
+      "label": "本月工单",
+      "value": "128",
+      "unit": "单",
+      "delta": "+12%",
+      "trend": "up",
+      "hint": "较上月"
+    },
+    {
+      "label": "待处理",
+      "value": "9",
+      "unit": "单",
+      "delta": "2 单超时",
+      "trend": "down",
+      "hint": "需今日处理"
+    },
+    {
+      "label": "平均处理时长",
+      "value": "3.4",
+      "unit": "天",
+      "delta": "-0.6 天",
+      "trend": "up",
+      "hint": "近 30 日"
+    },
+    {
+      "label": "按时完成率",
+      "value": "94",
+      "unit": "%",
+      "delta": "+2pp",
+      "trend": "up",
+      "hint": "本月"
+    }
+  ],
+  "chart": {
+    "title": "近 6 周工单量",
+    "subtitle": "替换为客户的真实指标与周期",
+    "labels": [
+      "W46",
+      "W47",
+      "W48",
+      "W49",
+      "W50",
+      "W51"
+    ],
+    "series": [
+      {
+        "name": "新增工单",
+        "values": [
+          22,
+          26,
+          24,
+          31,
+          28,
+          33
+        ],
+        "axis": "left",
+        "color": "#5b5f97"
+      }
+    ]
+  },
+  "filters": [
+    {
+      "key": "status",
+      "label": "状态",
+      "options": [
+        "全部",
+        "处理中",
+        "待分配",
+        "已完成"
+      ]
+    }
+  ],
+  "table": {
+    "title": "工单列表",
+    "hint": "点击任意一行查看详情",
+    "search_keys": [
+      "id",
+      "customer",
+      "owner",
+      "type"
+    ],
+    "columns": [
+      {
+        "key": "id",
+        "label": "工单号"
+      },
+      {
+        "key": "customer",
+        "label": "客户"
+      },
+      {
+        "key": "type",
+        "label": "类型"
+      },
+      {
+        "key": "amount",
+        "label": "金额",
+        "align": "right"
+      },
+      {
+        "key": "due",
+        "label": "截止"
+      },
+      {
+        "key": "status",
+        "label": "状态",
+        "type": "badge"
+      }
+    ],
+    "rows": [
+      {
+        "id": "WO-001",
+        "customer": "示例客户 A",
+        "type": "安装",
+        "amount": "12,000",
+        "due": "12-22",
+        "status": "处理中",
+        "owner": "张三",
+        "detail": {
+          "fields": [
+            {
+              "label": "客户",
+              "value": "示例客户 A"
+            },
+            {
+              "label": "联系人",
+              "value": "李经理"
+            },
+            {
+              "label": "类型",
+              "value": "安装"
+            },
+            {
+              "label": "金额",
+              "value": "¥12,000"
+            },
+            {
+              "label": "负责人",
+              "value": "张三"
+            }
+          ],
+          "timeline": [
+            {
+              "time": "12-19 10:00",
+              "text": "工单创建"
+            },
+            {
+              "time": "12-19 10:30",
+              "text": "分配给张三"
+            }
+          ]
+        }
+      },
+      {
+        "id": "WO-002",
+        "customer": "示例客户 B",
+        "type": "维修",
+        "amount": "3,500",
+        "due": "12-20",
+        "status": "待分配",
+        "owner": "待定",
+        "detail": {
+          "fields": [
+            {
+              "label": "客户",
+              "value": "示例客户 B"
+            },
+            {
+              "label": "类型",
+              "value": "维修"
+            },
+            {
+              "label": "金额",
+              "value": "¥3,500"
+            }
+          ],
+          "timeline": [
+            {
+              "time": "12-19 09:10",
+              "text": "工单创建，等待派单"
+            }
+          ]
+        }
+      },
+      {
+        "id": "WO-003",
+        "customer": "示例客户 C",
+        "type": "巡检",
+        "amount": "800",
+        "due": "12-21",
+        "status": "处理中",
+        "owner": "李四",
+        "detail": {
+          "fields": [
+            {
+              "label": "客户",
+              "value": "示例客户 C"
+            },
+            {
+              "label": "类型",
+              "value": "巡检"
+            },
+            {
+              "label": "金额",
+              "value": "¥800"
+            }
+          ],
+          "timeline": [
+            {
+              "time": "12-18 15:00",
+              "text": "已排期"
+            }
+          ]
+        }
+      },
+      {
+        "id": "WO-004",
+        "customer": "示例客户 D",
+        "type": "安装",
+        "amount": "26,000",
+        "due": "12-18",
+        "status": "已完成",
+        "owner": "王五",
+        "detail": {
+          "fields": [
+            {
+              "label": "客户",
+              "value": "示例客户 D"
+            },
+            {
+              "label": "类型",
+              "value": "安装"
+            },
+            {
+              "label": "金额",
+              "value": "¥26,000"
+            }
+          ],
+          "timeline": [
+            {
+              "time": "12-18 17:30",
+              "text": "客户验收完成"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "level": "高",
+      "title": "WO-002 已超时 1 天",
+      "meta": "仍未分配负责人",
+      "time": "09:00"
+    },
+    {
+      "level": "中",
+      "title": "本周工单量高于均值 28%",
+      "meta": "建议临时增加 1 名外勤",
+      "time": "08:30"
+    },
+    {
+      "level": "低",
+      "title": "WO-004 客户回访待完成",
+      "meta": "验收后 3 天内回访",
+      "time": "昨天 16:00"
+    }
+  ],
+  "actions": [
+    {
+      "key": "assign",
+      "label": "分配负责人",
+      "style": "primary"
+    },
+    {
+      "key": "resolve",
+      "label": "标记完成",
+      "style": "ghost"
+    },
+    {
+      "key": "export",
+      "label": "导出台账",
+      "style": "ghost"
+    }
+  ],
+  "demo_script": [
+    {
+      "title": "替换话术",
+      "time": "0:00 - 1:00",
+      "say": "把“工单”换成客户嘴里的词：订单、案件、批次、任务都行。",
+      "do": "指列表标题。"
+    },
+    {
+      "title": "替换指标",
+      "time": "1:00 - 3:00",
+      "say": "四个数字只保留客户开会时真正会问的。",
+      "do": "指 KPI。"
+    },
+    {
+      "title": "替换数据",
+      "time": "3:00 - 5:00",
+      "say": "八行数据足够，关键是字段名和状态用客户的原话。",
+      "do": "打开一行详情。"
+    },
+    {
+      "title": "替换动作",
+      "time": "5:00 - 6:00",
+      "say": "只做一个动作，点完状态要变。",
+      "do": "触发动作。"
+    }
+  ],
+  "notes": [
+    "这是通用模板：复制为 <客户代号>.json 后修改内容即可出现在场景下拉框。",
+    "不要直接改模板文件，保留一份干净底稿。"
+  ]
+}

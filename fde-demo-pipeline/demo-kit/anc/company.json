@@ -1,0 +1,103 @@
+{
+  "id": "opc_fde_team",
+  "name": "OPC × FDE 交付公司（示例）",
+  "tagline": "5 个 agent 岗位，9 个现场步骤，3 个人类审批门",
+  "assumption": "待确认假设 H1：ANC = 以 agent 为岗位、以文件为交接物、以人类为审批门的可运行组织；交付形态是一份岗位表 + 任务单 + 运行记录，可在 3 分钟内演示。它不是组织架构图，也不是 AI 转型 PPT。若你指的是对外售卖的 ANC 咨询产品，需要另加诊断问卷与路线图。",
+  "metrics": [
+    {"label": "agent 岗位", "value": "5", "hint": "架构 / 全栈 / 原型 / 助理 / 统筹"},
+    {"label": "人类审批门", "value": "3", "hint": "范围 / 数据 / 承诺"},
+    {"label": "标准现场交付", "value": "160", "hint": "分钟，含演示与沉淀"},
+    {"label": "现场产物", "value": "9", "hint": "每步至少一个文件"},
+    {"label": "可复用交付物", "value": "2", "hint": "SaaS 应用 / ANC 框架"}
+  ],
+  "principle": [
+    "岗位不是头衔，是「触发条件 + 输入契约 + 输出产物 + 下游」四件事。",
+    "交接物是文件，不是聊天记录；文件有固定路径、模板和验收判据。",
+    "人类只做三类决策：范围、数据、对外承诺；其余由 code 在时间盒内推进。",
+    "任何一步超时，先砍范围，不加人、不熬夜。"
+  ],
+  "roles": [
+    {
+      "id": "code",
+      "name": "code",
+      "title": "交付统筹 / 现场指挥",
+      "mission": "守住时间盒和范围，让其余四个岗位并行而不互相等待。",
+      "trigger": "客户会议开始前 10 分钟",
+      "inputs": ["客户背景与参会人", "本次时间盒", "上一单的复盘"],
+      "outputs": ["演示范围单", "排期与分工", "决策记录", "下一步清单"],
+      "handoff": "产品原型师（先）、架构师与全栈（后）",
+      "sla": "10 分钟内给出范围单",
+      "human_gate": "范围变更、报价、工期与上线承诺必须由你确认"
+    },
+    {
+      "id": "product",
+      "name": "产品原型师",
+      "title": "需求翻译 / 演示叙事",
+      "mission": "把客户的原话翻译成对象、字段、动作和一句能记住的价值主张。",
+      "trigger": "入场落座，客户开始讲业务",
+      "inputs": ["客户原话", "行业常识", "需求捕获单模板"],
+      "outputs": ["需求捕获单 v0", "8 分钟演示脚本", "界面文案"],
+      "handoff": "架构师（范围）、全栈（文案与流程）",
+      "sla": "35 分钟内交需求捕获单",
+      "human_gate": "痛点优先级由你拍板"
+    },
+    {
+      "id": "architect",
+      "name": "架构师",
+      "title": "范围切片 / 技术边界",
+      "mission": "把需求切成一个对象、一张列表、一个详情、一个动作，并映射到脚手架字段。",
+      "trigger": "演示范围单确认后",
+      "inputs": ["需求捕获单", "现有脚手架模块规范"],
+      "outputs": ["模块映射表", "技术边界说明", "不做的清单"],
+      "handoff": "全栈工程师、团队助理",
+      "sla": "10 分钟内给映射表",
+      "human_gate": "技术选型默认沿用脚手架，不引入新依赖"
+    },
+    {
+      "id": "fullstack",
+      "name": "全栈工程师",
+      "title": "可运行实现",
+      "mission": "在现有脚手架上换模块、换数据、换文案，保证一条命令能起来、能点。",
+      "trigger": "模块映射表与 Mock 数据就绪",
+      "inputs": ["模块映射表", "Mock 数据", "demo-kit 模板"],
+      "outputs": ["可点击 Demo", "替换后的 module.json", "启动命令与地址"],
+      "handoff": "code（彩排）",
+      "sla": "35 分钟内可演示",
+      "human_gate": "不现场接生产库、不现场承诺账号权限"
+    },
+    {
+      "id": "assistant",
+      "name": "团队助理",
+      "title": "数据与物料",
+      "mission": "造出客户看得懂的数据，准备演示物料，收口时把记忆卡写好。",
+      "trigger": "演示范围单确认后",
+      "inputs": ["客户术语表", "字段清单", "脱敏规则"],
+      "outputs": ["8-12 行 Mock 数据", "演示物料清单", "客户记忆卡草稿"],
+      "handoff": "全栈（数据）、记忆库（沉淀）",
+      "sla": "20 分钟内交数据",
+      "human_gate": "客户真实数据是否可用、如何脱敏必须由你确认"
+    }
+  ],
+  "stages": [
+    {"id": "preflight", "name": "入场自检", "owner": "code", "backup": "团队助理", "duration": "10 min", "artifact": "环境自检单", "gate": "", "done": "服务能起、页面能开、数据能读"},
+    {"id": "listen", "name": "听需求", "owner": "产品原型师", "backup": "架构师", "duration": "35 min", "artifact": "需求捕获单 v0", "gate": "客户确认 3 个痛点", "done": "拿到对象、流程、角色、成功标准"},
+    {"id": "scope", "name": "收敛范围", "owner": "code", "backup": "产品原型师", "duration": "10 min", "artifact": "演示范围单", "gate": "你确认做什么 / 不做什么", "done": "一句话价值主张 + 明确砍掉的功能"},
+    {"id": "map", "name": "切片映射", "owner": "架构师", "backup": "全栈工程师", "duration": "10 min", "artifact": "模块映射表", "gate": "", "done": "每个字段都能落到 module.json"},
+    {"id": "data", "name": "造数据", "owner": "团队助理", "backup": "产品原型师", "duration": "20 min", "artifact": "Mock 数据", "gate": "敏感数据脱敏确认", "done": "8-12 行、3 条异常、术语全对"},
+    {"id": "build", "name": "搭界面", "owner": "全栈工程师", "backup": "架构师", "duration": "35 min", "artifact": "可点击 Demo", "gate": "", "done": "列表、详情、动作、刷新全部可用"},
+    {"id": "rehearse", "name": "彩排", "owner": "code", "backup": "全员", "duration": "10 min", "artifact": "彩排记录", "gate": "", "done": "8 分钟能讲完，卡点已记录"},
+    {"id": "demo", "name": "演示收口", "owner": "code", "backup": "产品原型师", "duration": "20 min", "artifact": "下一步清单", "gate": "报价 / 工期 / 承诺", "done": "客户明确下一个动作与时间"},
+    {"id": "capture", "name": "沉淀", "owner": "团队助理", "backup": "code", "duration": "10 min", "artifact": "客户记忆卡", "gate": "记忆写入人工复核", "done": "scan 通过、put 成功或已回退到文件"}
+  ],
+  "human_gates": [
+    {"name": "范围门", "when": "收敛范围后、开工前", "owner": "你", "decision": "确认 demo 做什么、不做什么、哪些功能明确砍掉"},
+    {"name": "数据门", "when": "造数据前", "owner": "你", "decision": "客户数据能否使用、如何脱敏、哪些不能进记忆"},
+    {"name": "承诺门", "when": "演示收口前", "owner": "你", "decision": "报价、工期、上线范围、是否接真实系统"}
+  ],
+  "assumptions": [
+    "H1：ANC 的形态是「可运行的组织」，交付物是岗位表 + 任务单 + 运行记录。",
+    "H2：岗位固定为架构师、全栈工程师、产品原型师、团队助理、code 五个，不因客户临时增加。",
+    "H3：人类审批门固定为范围、数据、承诺三类，其余决策由 code 在时间盒内完成。",
+    "H4：ANC 演示可以用本仓库的 mock 数据跑通，不需要真实接入任何 agent 运行时。"
+  ]
+}
